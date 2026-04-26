@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="テント屋が、テント屋のために作った業務道具。見積もり・生地シミュレーション・要尺計算・SNS投稿が一本に。月額¥3,980、最初の1ヶ月無料。">
+<meta property="og:title" content="幕ナビ | テント屋の道具箱">
+<meta property="og:description" content="見積もり、生地シミュレーション、要尺計算、SNS投稿。別々に開いていた画面が、ひとつになりました。月額¥3,980。最初の1ヶ月は無料。">
+<meta property="og:type" content="website">
+<title>幕ナビ | テント屋の仕事を、ちょっと楽にする。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   Reset & Base
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+ul { list-style: none; }
+.serif { font-family: 'Noto Serif JP', serif; }
+.mono { font-family: 'Courier New', Consolas, monospace; }
+
+:root {
+  --navy:        #1A2F6E;
+  --navy-dark:   #0f1d3d;
+  --navy-deep:   #050c20;
+  --red:         #d63228;
+  --red-dark:    #bf2a21;
+  --cream:       #faf6ed;
+  --cream-line:  #e8ddc8;
+  --tool-green:  #2b7a54;
+  --tool-green-soft: #e8f3ec;
+  --tool-green-deep: #1e5a3d;
+  --tool-orange: #c96a3a;
+  --tool-orange-soft: #fbeee3;
+  --tool-orange-deep: #9a4d28;
+  --tool-gold:   #c49a1f;
+  --tool-gold-soft: #faf3dd;
+  --tool-gold-deep: #8f6e10;
+  --tool-sky:    #3a6fa8;
+  --tool-sky-soft: #e6eef6;
+  --tool-sky-deep: #27527f;
+  --gold-soft:   #f5c14b;
+}
+
+/* =====================================================
+   Reveal animation
+   ===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   Header / Nav
+   ===================================================== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  transition: all 300ms ease;
+  background: transparent;
+}
+.header.scrolled {
+  background: rgba(250, 246, 237, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--cream-line);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  width: 28px; height: 28px;
+  background: var(--navy);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; font-size: 11px;
+  font-family: 'Noto Serif JP', serif;
+}
+.logo-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px; font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #111827;
+  line-height: 1;
+}
+.logo-sub {
+  font-size: 8px; letter-spacing: 0.2em;
+  color: #9ca3af; margin-top: 4px;
+}
+.nav { display: none; align-items: center; gap: 24px; }
+.nav-link {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #4b5563;
+  transition: color 200ms ease;
+}
+.nav-link:hover { color: var(--navy); }
+.nav-cta {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--navy);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  transition: background 200ms ease;
+}
+.nav-cta:hover { background: var(--navy-dark); }
+
+@media (min-width: 768px) {
+  .nav { display: flex; }
+  .header-inner { padding: 0 32px; }
+}
+
+/* =====================================================
+   Buttons
+   ===================================================== */
+.cta-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+.cta-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 10px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 9999px;
+  padding: 14px 28px;
+  font-size: 13px;
+  box-shadow: 0 8px 20px -6px rgba(214, 50, 40, 0.4);
+  transition: all 200ms ease;
+}
+.cta-btn.lg { font-size: 14px; padding: 16px 36px; gap: 10px; }
+.cta-btn:hover {
+  background: var(--red-dark);
+  box-shadow: 0 12px 24px -6px rgba(214, 50, 40, 0.5);
+}
+.cta-btn:active { transform: scale(0.98); }
+.cta-btn svg { transition: transform 300ms ease; }
+.cta-btn:hover svg { transform: translateX(2px); }
+.cta-note { font-size: 10.5px; color: #6b7280; letter-spacing: 0.02em; }
+
+/* =====================================================
+   Section heading
+   ===================================================== */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ''; width: 20px; height: 1px;
+  background: currentColor;
+}
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #111827;
+}
+.section-sub {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.95;
+  color: #6b7280;
+}
+.section-head { max-width: 640px; margin: 0 auto; text-align: center; }
+.section-head.invert .section-title { color: #fff; }
+.section-head.invert .section-sub { color: rgba(255,255,255,0.7); }
+
+@media (min-width: 640px) { .section-title { font-size: 26px; } }
+@media (min-width: 768px) {
+  .section-title { font-size: 32px; }
+  .section-sub { font-size: 14px; }
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero {
+  position: relative;
+  background: var(--cream);
+  padding-top: 56px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg, transparent 0, transparent 28px,
+    rgba(180,140,80,0.045) 28px, rgba(180,140,80,0.045) 56px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+.hero-tent-bg {
+  position: absolute;
+  right: -130px; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(26, 47, 110, 0.07);
+  pointer-events: none;
+  display: none;
+}
+.hero-dot {
+  display: none;
+  position: absolute;
+  top: 96px; right: 64px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.hero-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px;
+}
+.hero-eyebrow span:first-child {
+  width: 32px; height: 1.5px;
+  background: var(--red);
+}
+.hero-eyebrow span:last-child {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--red);
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1a2a4f;
+  margin-bottom: 32px;
+}
+.hero-title span { display: block; }
+.hero-mark {
+  position: relative; display: inline-block;
+}
+.hero-mark::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 6px;
+  background: rgba(214, 50, 40, 0.2);
+  z-index: 0;
+}
+.hero-lead {
+  font-size: 14px; line-height: 2;
+  color: #374151;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+.hero-actions {
+  display: flex; flex-direction: column;
+  align-items: flex-start; gap: 20px;
+}
+.hero-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700;
+  color: var(--navy);
+  transition: color 200ms ease;
+}
+.hero-link:hover { color: var(--red); }
+
+/* Spec card */
+.spec-card-wrap { position: relative; }
+.spec-card {
+  background: #fff;
+  border: 1px solid var(--cream-line);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px -20px rgba(26, 47, 110, 0.15);
+  overflow: hidden;
+}
+.spec-bar {
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.spec-dots { display: flex; gap: 4px; }
+.spec-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+.spec-id {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.25em;
+  margin-left: 8px;
+}
+.spec-body { padding: 24px 28px; }
+.spec-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--cream-line);
+  margin-bottom: 16px;
+}
+.spec-row:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.spec-row-key {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #9ca3af;
+}
+.spec-row-val {
+  font-size: 13px; font-weight: 700;
+  color: #111827;
+}
+.spec-row-val.price {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--navy);
+}
+.spec-tools {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 20px;
+}
+.spec-tool-dot { width: 20px; height: 20px; border-radius: 50%; }
+.spec-tools-note {
+  font-size: 10px; color: #9ca3af;
+  letter-spacing: 0.05em; margin-left: 4px;
+}
+.spec-stamp {
+  position: absolute;
+  top: -12px; right: -12px;
+  background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 900;
+  letter-spacing: 0.2em;
+  padding: 6px 12px;
+  border-radius: 2px;
+  transform: rotate(6deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+@media (min-width: 768px) { .hero-actions { flex-direction: row; align-items: center; } }
+@media (min-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1.2fr 1fr;
+    padding: 120px 32px;
+    gap: 64px;
+  }
+  .hero-title { font-size: 56px; }
+  .hero-lead { font-size: 15px; }
+  .hero-tent-bg { display: block; }
+  .hero-dot { display: block; }
+}
+@media (min-width: 640px) { .hero-title { font-size: 40px; } }
+@media (min-width: 768px) { .hero-title { font-size: 48px; } }
+
+/* =====================================================
+   ABOUT
+   ===================================================== */
+.about {
+  padding: 80px 20px;
+  background: #fff;
+}
+.about-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  gap: 32px;
+}
+.about-tag .about-eyebrow {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.about-tag .about-num {
+  font-size: 11px; color: #9ca3af;
+  letter-spacing: 0.05em;
+  font-family: 'Courier New', monospace;
+}
+.about-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin-bottom: 32px;
+}
+.about-text { max-width: 560px; }
+.about-text p {
+  font-size: 13.5px;
+  line-height: 2;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+.about-sign {
+  margin-top: 40px;
+  display: flex; align-items: center; gap: 12px;
+}
+.about-sign span:first-child {
+  height: 1px; width: 32px; background: #d1d5db;
+}
+.about-sign span:last-child {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #6b7280;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .about { padding: 112px 32px; }
+  .about-inner { grid-template-columns: auto 1fr; gap: 64px; }
+  .about-title { font-size: 30px; }
+}
+
+/* =====================================================
+   PROBLEMS
+   ===================================================== */
+.problems { padding: 80px 20px; background: var(--cream); }
+.problems-inner { max-width: 1180px; margin: 0 auto; }
+.problems-grid {
+  margin-top: 56px;
+  display: grid; gap: 16px;
+  max-width: 1000px; margin-left: auto; margin-right: auto;
+}
+.problem-card {
+  background: #fff;
+  padding: 24px 26px;
+  border-radius: 12px;
+  border: 1px solid var(--cream-line);
+  height: 100%;
+  transition: all 400ms ease;
+}
+.problem-card:hover {
+  border-color: rgba(214, 50, 40, 0.3);
+  box-shadow: 0 10px 30px -15px rgba(214, 50, 40, 0.25);
+}
+.problem-no-row {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 20px;
+}
+.problem-no {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px; font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+}
+.problem-no-line { width: 24px; height: 1px; background: var(--cream-line); }
+.problem-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  margin-bottom: 12px;
+  color: #111827;
+}
+.problem-body {
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #6b7280;
+}
+@media (min-width: 768px) {
+  .problems { padding: 112px 32px; }
+  .problems-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .problem-card { padding: 28px; }
+  .problem-title { font-size: 16.5px; }
+}
+
+/* =====================================================
+   SOLUTIONS
+   ===================================================== */
+.solutions { padding: 80px 20px; background: #fff; }
+.solutions-inner { max-width: 1180px; margin: 0 auto; }
+.solutions-grid {
+  margin-top: 56px;
+  display: grid; gap: 20px;
+  max-width: 1000px; margin-left: auto; margin-right: auto;
+}
+.solution-card {
+  position: relative;
+  height: 100%;
+  padding: 24px 26px;
+  border-radius: 12px;
+  border: 1px solid;
+  overflow: hidden;
+}
+.solution-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  height: 3px; width: 48px;
+  border-radius: 9999px;
+}
+.solution-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 8px; margin-bottom: 20px;
+}
+.solution-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.solution-num {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: #d1d5db;
+}
+.solution-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px; font-weight: 900;
+  line-height: 1.5;
+  color: #111827;
+  margin-bottom: 12px;
+}
+.solution-body {
+  font-size: 12.5px; line-height: 1.9;
+  color: #4b5563;
+  margin-bottom: 24px;
+}
+.solution-kpi-row {
+  display: flex; align-items: baseline; gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid;
+}
+.solution-kpi {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px; font-weight: 900;
+  line-height: 1;
+}
+.solution-kpi-sub {
+  font-size: 11px; color: #6b7280;
+}
+@media (min-width: 768px) {
+  .solutions { padding: 112px 32px; }
+  .solutions-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .solution-card { padding: 28px; }
+  .solution-title { font-size: 18px; }
+  .solution-kpi { font-size: 32px; }
+}
+
+/* =====================================================
+   TOOLS
+   ===================================================== */
+.tools { padding: 80px 20px; background: var(--cream); }
+.tools-inner { max-width: 1180px; margin: 0 auto; }
+.tools-grid {
+  margin-top: 56px;
+  display: grid; gap: 20px;
+}
+.tool-card {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 26px;
+  border: 1px solid;
+  transition: all 400ms ease;
+  height: 100%;
+}
+.tool-card:hover { transform: translateY(-2px); }
+.tool-head {
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.tool-illust-box {
+  flex-shrink: 0;
+  width: 88px; height: 88px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.tool-info { flex: 1; min-width: 0; }
+.tool-meta {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 4px;
+}
+.tool-index {
+  font-family: 'Courier New', monospace;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.tool-eng {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+.tool-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px; font-weight: 900;
+  color: #111827;
+  margin-bottom: 4px;
+}
+.tool-tagline {
+  font-size: 12.5px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.tool-desc {
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #6b7280;
+}
+.tool-features {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.tool-features li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 11.5px; color: #4b5563;
+  line-height: 1.5;
+}
+.tool-features svg {
+  flex-shrink: 0;
+  width: 12px; height: 12px;
+  margin-top: 2px;
+}
+@media (min-width: 768px) {
+  .tools { padding: 112px 32px; }
+  .tools-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tool-card { padding: 28px; }
+  .tool-name { font-size: 19px; }
+}
+
+/* =====================================================
+   PRICING
+   ===================================================== */
+.pricing { padding: 80px 20px; background: #fff; }
+.pricing-inner { max-width: 1180px; margin: 0 auto; }
+.pricing-wrap {
+  margin-top: 48px;
+  max-width: 720px;
+  margin-left: auto; margin-right: auto;
+}
+.tab-switch {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  background: #f0ebdf;
+  border-radius: 9999px;
+  max-width: 360px;
+  margin: 0 auto 32px;
+}
+.tab-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px;
+  width: calc(50% - 4px);
+  background: #fff;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(26, 47, 110, 0.1);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tab-switch[data-active="referral"] .tab-indicator {
+  transform: translateX(calc(100% + 8px));
+}
+.tab-btn {
+  position: relative;
+  flex: 1;
+  padding: 10px 0;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  transition: color 300ms ease;
+}
+.tab-btn.active { color: var(--navy); }
+
+.plan-card {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--cream-line);
+  box-shadow: 0 20px 50px -20px rgba(26, 47, 110, 0.15);
+  overflow: hidden;
+}
+.plan-bar {
+  height: 4px;
+  background: linear-gradient(to right, var(--tool-green), var(--tool-gold), var(--tool-sky));
+}
+.plan-body {
+  padding: 24px 26px;
+  display: grid; gap: 24px;
+  align-items: start;
+}
+.plan-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--navy);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.plan-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px; font-weight: 900;
+  margin-bottom: 12px;
+}
+.plan-price-row {
+  display: flex; align-items: baseline; gap: 6px;
+  margin-bottom: 16px;
+}
+.plan-price {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 38px; font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+.plan-price-unit {
+  font-size: 12px; font-weight: 700;
+  color: #9ca3af;
+}
+.plan-promo {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: rgba(214, 50, 40, 0.08);
+  border: 1px solid rgba(214, 50, 40, 0.2);
+  font-size: 11.5px; font-weight: 700;
+  color: var(--red);
+  animation: fadeInUp 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.plan-promo span:first-child {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.plan-note {
+  font-size: 11.5px; color: #6b7280;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.plan-features-title {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.plan-features {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.plan-features li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; color: #374151;
+}
+.plan-features svg {
+  width: 14px; height: 14px;
+  color: var(--tool-green);
+  flex-shrink: 0; margin-top: 2px;
+}
+.plan-cta-wrap { padding: 0 26px 28px; }
+.plan-cta {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 16px;
+  border-radius: 12px;
+  transition: all 200ms ease;
+}
+.plan-cta:hover { background: var(--navy-dark); }
+.plan-cta:active { transform: scale(0.99); }
+.plan-cta svg { margin-left: 8px; transition: transform 300ms ease; }
+.plan-cta:hover svg { transform: translateX(2px); }
+.plan-cta-note {
+  text-align: center;
+  font-size: 10.5px;
+  color: #9ca3af;
+  margin-top: 12px;
+  letter-spacing: 0.02em;
+}
+.plan-cta-note strong { color: #374151; font-weight: 700; }
+@media (min-width: 768px) {
+  .pricing { padding: 112px 32px; }
+  .plan-body { grid-template-columns: 1fr 1fr; padding: 32px; gap: 40px; }
+  .plan-cta-wrap { padding: 0 32px 28px; }
+  .plan-name { font-size: 24px; }
+  .plan-price { font-size: 44px; }
+}
+
+/* =====================================================
+   REFERRAL
+   ===================================================== */
+.referral {
+  position: relative;
+  padding: 80px 20px;
+  background: var(--navy-dark);
+  overflow: hidden;
+}
+.referral::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg, transparent 0, transparent 22px,
+    rgba(255,255,255,0.018) 22px, rgba(255,255,255,0.018) 44px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+.referral-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.referral-card-wrap {
+  margin-top: 48px;
+  max-width: 820px;
+  margin-left: auto; margin-right: auto;
+}
+.referral-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px 28px;
+  overflow: hidden;
+}
+.referral-bg-text {
+  position: absolute;
+  right: -32px; bottom: -48px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: clamp(140px, 24vw, 320px);
+  color: rgba(255, 255, 255, 0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.referral-top {
+  position: relative;
+  display: grid; gap: 28px;
+  align-items: center;
+}
+.referral-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.referral-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 19px; font-weight: 900;
+  line-height: 1.5;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.referral-body {
+  font-size: 12.5px; line-height: 2;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 420px;
+}
+.reward-box {
+  text-align: center;
+  padding: 24px;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, rgba(245, 193, 75, 0.15), rgba(245, 193, 75, 0.05));
+  border: 1px solid rgba(245, 193, 75, 0.3);
+}
+.reward-label {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.reward-amount {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 36px; font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.reward-sub {
+  font-size: 10.5px;
+  color: rgba(245, 193, 75, 0.8);
+  letter-spacing: 0.02em;
+}
+.flow {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.flow-title {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.flow-step { position: relative; }
+.flow-num {
+  font-family: 'Courier New', monospace;
+  font-size: 11px; font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--gold-soft);
+  display: block;
+  margin-bottom: 8px;
+}
+.flow-text {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.flow-arrow { display: none; }
+@media (min-width: 768px) {
+  .referral { padding: 112px 32px; }
+  .referral-card { padding: 40px; }
+  .referral-top { grid-template-columns: 1fr auto; gap: 40px; }
+  .flow-title { text-align: left; }
+  .flow-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .flow-arrow {
+    display: block;
+    position: absolute;
+    top: 4px; right: -8px;
+    color: rgba(255, 255, 255, 0.2);
+  }
+  .referral-title { font-size: 24px; }
+  .reward-amount { font-size: 42px; }
+}
+
+/* =====================================================
+   VOICES
+   ===================================================== */
+.voices { padding: 80px 20px; background: #fff; }
+.voices-inner { max-width: 1180px; margin: 0 auto; }
+.voices-grid {
+  margin-top: 48px;
+  display: grid; gap: 16px;
+  max-width: 1000px; margin-left: auto; margin-right: auto;
+}
+.voice {
+  position: relative;
+  height: 100%;
+  display: flex; flex-direction: column;
+  padding: 24px 26px;
+  background: var(--cream);
+  border: 1px solid var(--cream-line);
+  border-radius: 12px;
+}
+.voice-quote-svg {
+  position: absolute;
+  top: 24px; right: 24px;
+  width: 24px; height: 24px;
+  color: rgba(214, 50, 40, 0.2);
+}
+.voice-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px; line-height: 2;
+  color: #374151;
+  margin-bottom: 20px;
+  flex: 1;
+}
+.voice-meta {
+  border-top: 1px dashed var(--cream-line);
+  padding-top: 16px;
+}
+.voice-company {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+.voice-role {
+  font-size: 12px; font-weight: 700;
+  color: #111827;
+}
+@media (min-width: 768px) {
+  .voices { padding: 112px 32px; }
+  .voices-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .voice { padding: 28px; }
+}
+
+/* =====================================================
+   FAQ
+   ===================================================== */
+.faq { padding: 80px 20px; background: var(--cream); }
+.faq-inner { max-width: 780px; margin: 0 auto; }
+.faq-list {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.faq-item {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--cream-line);
+  overflow: hidden;
+  transition: all 300ms ease;
+}
+.faq-item.is-open {
+  border-color: rgba(26, 47, 110, 0.25);
+  box-shadow: 0 8px 20px -10px rgba(26, 47, 110, 0.18);
+}
+.faq-q {
+  width: 100%;
+  padding: 16px 20px;
+  text-align: left;
+  display: flex; align-items: flex-start; gap: 16px;
+  background: transparent;
+  transition: background 200ms ease;
+}
+.faq-q:hover { background: rgba(250, 246, 237, 0.5); }
+.faq-num {
+  flex-shrink: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 11px; font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--red);
+  padding-top: 2px;
+}
+.faq-q-text {
+  flex: 1;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13.5px; font-weight: 700;
+  color: #1f2937;
+  line-height: 1.7;
+}
+.faq-icon {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  color: #9ca3af;
+  margin-top: 2px;
+  transition: transform 400ms ease;
+}
+.faq-item.is-open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+.faq-a-inner { overflow: hidden; }
+.faq-a-text {
+  padding: 0 20px 20px 52px;
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: #4b5563;
+}
+@media (min-width: 768px) {
+  .faq { padding: 112px 32px; }
+  .faq-q { padding: 20px 24px; }
+  .faq-a-text { padding: 0 24px 20px 60px; }
+}
+
+/* =====================================================
+   FINAL CTA
+   ===================================================== */
+.final-cta {
+  position: relative;
+  padding: 96px 20px;
+  background: var(--navy-dark);
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg, transparent 0, transparent 22px,
+    rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 44px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+.final-tent {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+}
+.final-inner {
+  position: relative;
+  max-width: 780px; margin: 0 auto;
+  text-align: center;
+}
+.final-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.final-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px; font-weight: 900;
+  line-height: 1.35;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.final-body {
+  font-size: 13px;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 480px;
+  margin: 0 auto 36px;
+}
+@media (min-width: 768px) {
+  .final-cta { padding: 128px 32px; }
+  .final-title { font-size: 36px; }
+  .final-body { font-size: 14px; }
+}
+@media (min-width: 1024px) { .final-title { font-size: 42px; } }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+  background: var(--navy-deep);
+  color: #9ca3af;
+  padding: 48px 20px;
+}
+.footer-inner { max-width: 1180px; margin: 0 auto; }
+.footer-grid {
+  display: grid; gap: 32px;
+  margin-bottom: 40px;
+}
+.footer-brand .footer-logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.footer-logo .logo-mark { background: var(--navy); }
+.footer-logo .logo-name { color: #fff; }
+.footer-logo .logo-sub { color: #6b7280; }
+.footer-tagline {
+  font-size: 11px;
+  line-height: 1.85;
+  color: #6b7280;
+  max-width: 240px;
+}
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.footer-col-title {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #4b5563;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+.footer-col a {
+  font-size: 12px;
+  color: #9ca3af;
+  transition: color 200ms ease;
+}
+.footer-col a:hover { color: #fff; }
+.footer-pub {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.8;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.footer-copy {
+  font-size: 10px;
+  color: #4b5563;
+  letter-spacing: 0.05em;
+}
+.footer-made {
+  font-size: 9px;
+  color: #374151;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .footer { padding: 48px 32px; }
+  .footer-grid { grid-template-columns: auto 1fr auto; gap: 48px; }
+  .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+/* Mobile-only headline break */
+@media (min-width: 640px) { .br-mobile { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">幕</span>
+      <div>
+        <p class="logo-name">幕ナビ</p>
+        <p class="logo-sub">MAKU NAVI</p>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#tools" class="nav-link">Tools</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#referral" class="nav-link">Referral</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#" class="nav-cta">ログイン</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <svg class="hero-tent-bg" width="700" height="700" viewBox="0 0 700 700" fill="none">
+    <path d="M350 60 L640 620 H60 Z" stroke="currentColor" stroke-width="1.2" />
+    <path d="M350 120 L580 600 H120 Z" stroke="currentColor" stroke-width="0.8" />
+    <line x1="350" y1="60" x2="350" y2="620" stroke="currentColor" stroke-width="0.8" />
+  </svg>
+  <span class="hero-dot"></span>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow reveal">
+        <span></span>
+        <span>テント屋の道具箱</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="reveal" style="transition-delay:100ms">テント屋の仕事を、</span>
+        <span class="reveal" style="transition-delay:180ms">ちょっと<span class="hero-mark">楽にする</span>。</span>
+      </h1>
+
+      <p class="hero-lead reveal" style="transition-delay:280ms">
+        見積もり、生地シミュレーション、要尺計算、SNS投稿。
+        別々に開いていた画面が、ひとつになりました。
+        月額¥3,980。最初の1ヶ月は無料で試せます。
+      </p>
+
+      <div class="hero-actions reveal" style="transition-delay:380ms">
+        <div class="cta-wrap">
+          <a href="#" class="cta-btn lg">
+            <span>無料で始める</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <p class="cta-note">1ヶ月無料／カード登録のみ／いつでも解約OK</p>
+        </div>
+        <a href="#tools" class="hero-link">
+          機能を見る
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:450ms">
+      <div class="spec-card-wrap">
+        <div class="spec-card">
+          <div class="spec-bar">
+            <div class="spec-dots"><span></span><span></span><span></span></div>
+            <p class="spec-id">MAKU NAVI / 2026</p>
+          </div>
+          <div class="spec-body">
+            <div class="spec-row">
+              <p class="spec-row-key">PLAN</p>
+              <p class="spec-row-val">スタンダード</p>
+            </div>
+            <div class="spec-row">
+              <p class="spec-row-key">MONTHLY</p>
+              <p class="spec-row-val price">¥3,980</p>
+            </div>
+            <div class="spec-row">
+              <p class="spec-row-key">TRIAL</p>
+              <p class="spec-row-val">1ヶ月無料</p>
+            </div>
+            <div class="spec-row">
+              <p class="spec-row-key">TOOLS</p>
+              <p class="spec-row-val">4種すべて込み</p>
+            </div>
+            <div class="spec-tools">
+              <span class="spec-tool-dot" style="background:var(--tool-green)"></span>
+              <span class="spec-tool-dot" style="background:var(--tool-orange)"></span>
+              <span class="spec-tool-dot" style="background:var(--tool-gold)"></span>
+              <span class="spec-tool-dot" style="background:var(--tool-sky)"></span>
+              <span class="spec-tools-note">× 4 tools</span>
+            </div>
+          </div>
+        </div>
+        <div class="spec-stamp">1ヶ月 無料</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about" class="about">
+  <div class="about-inner">
+    <div class="about-tag reveal">
+      <p class="about-eyebrow">About</p>
+      <p class="about-num">— 001</p>
+    </div>
+    <div class="reveal" style="transition-delay:100ms">
+      <h2 class="about-title">
+        テント屋が、<br>
+        自分のために作りました。
+      </h2>
+      <div class="about-text">
+        <p>
+          京都でテントを張っている、西岡といいます。
+          うちは父から引き継いだ小さなテント屋で、
+          毎日現場に出て、夜に見積もりを作って、週末にHPを更新しようとして諦める──
+          そんな生活を20年続けてきました。
+        </p>
+        <p>
+          市販のソフトは試しました。でも巾計算は入っていないし、
+          要尺の考え方も違う。結局エクセルに戻る。
+          「テント屋のためのソフトは、テント屋が作らないと無理だ」
+          と思って、開発を始めました。
+        </p>
+        <p>
+          幕ナビは、私たちが毎日使うためのツールです。
+          同じように困っている同業者の方に、少しでも楽になってもらえたら嬉しいです。
+        </p>
+      </div>
+      <div class="about-sign">
+        <span></span>
+        <span>West Hill ／ 西岡テント・西岡</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROBLEMS
+     ============================================================ -->
+<section class="problems">
+  <div class="problems-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--red)">Problems</p>
+      <h2 class="section-title">こういうこと、<br class="br-mobile">ありませんか。</h2>
+      <p class="section-sub">開発のきっかけになった、私たち自身の悩みです。</p>
+    </div>
+
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <div class="problem-no-row">
+          <span class="problem-no">01</span>
+          <span class="problem-no-line"></span>
+        </div>
+        <h3 class="problem-title">夜、見積もりで帰れない。</h3>
+        <p class="problem-body">生地を決めて、巾を計算して、流れ寸を書き出して──電卓を叩き続ける。1件30分。気がつけば22時。</p>
+      </div>
+      <div class="problem-card reveal" style="transition-delay:100ms">
+        <div class="problem-no-row">
+          <span class="problem-no">02</span>
+          <span class="problem-no-line"></span>
+        </div>
+        <h3 class="problem-title">要尺が分かるのは、社長だけ。</h3>
+        <p class="problem-body">経験で組み上がった計算式は、ベテランの頭の中にしかない。若手は聞きにくいし、いつまでも任せられない。</p>
+      </div>
+      <div class="problem-card reveal" style="transition-delay:200ms">
+        <div class="problem-no-row">
+          <span class="problem-no">03</span>
+          <span class="problem-no-line"></span>
+        </div>
+        <h3 class="problem-title">写真は撮るけど、投稿はしない。</h3>
+        <p class="problem-body">きれいな現場だな、と思ってスマホを出す。でも文章が書けない。ハッシュタグも分からない。そのまま閉じる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOLUTIONS
+     ============================================================ -->
+<section class="solutions">
+  <div class="solutions-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--navy)">Solutions</p>
+      <h2 class="section-title">幕ナビで、こう変わります。</h2>
+      <p class="section-sub">3つの武器で、日々の摩擦を1つずつ無くしていきます。</p>
+    </div>
+
+    <div class="solutions-grid">
+      <div class="solution-card reveal" style="border-color:rgba(43,122,84,0.25); background:linear-gradient(180deg,rgba(43,122,84,0.04) 0%,transparent 100%)">
+        <span style="background:var(--tool-green)" class="position-set"></span>
+        <div class="solution-meta">
+          <span class="solution-label" style="color:var(--tool-green)">Quote</span>
+          <span class="solution-num">— 01</span>
+        </div>
+        <h3 class="solution-title">見積もりは、3分で終わる。</h3>
+        <p class="solution-body">生地と寸法を選ぶだけ。巾・流れ・裁ち寸まで自動で計算。PDFでそのまま渡せます。</p>
+        <div class="solution-kpi-row" style="border-color:rgba(43,122,84,0.2)">
+          <span class="solution-kpi" style="color:var(--tool-green)">92%</span>
+          <span class="solution-kpi-sub">の時間短縮</span>
+        </div>
+      </div>
+
+      <div class="solution-card reveal" style="transition-delay:100ms; border-color:rgba(196,154,31,0.25); background:linear-gradient(180deg,rgba(196,154,31,0.04) 0%,transparent 100%)">
+        <div class="solution-meta">
+          <span class="solution-label" style="color:var(--tool-gold)">Training</span>
+          <span class="solution-num">— 02</span>
+        </div>
+        <h3 class="solution-title">要尺は、毎日5問で身につく。</h3>
+        <p class="solution-body">通勤中にスマホでポチポチ。ゲーム感覚で続けられて、気づけば社長の計算に追いついている。</p>
+        <div class="solution-kpi-row" style="border-color:rgba(196,154,31,0.2)">
+          <span class="solution-kpi" style="color:var(--tool-gold)">5問</span>
+          <span class="solution-kpi-sub">／日の積み上げ</span>
+        </div>
+      </div>
+
+      <div class="solution-card reveal" style="transition-delay:200ms; border-color:rgba(58,111,168,0.25); background:linear-gradient(180deg,rgba(58,111,168,0.04) 0%,transparent 100%)">
+        <div class="solution-meta">
+          <span class="solution-label" style="color:var(--tool-sky)">AI</span>
+          <span class="solution-num">— 03</span>
+        </div>
+        <h3 class="solution-title">投稿文は、AIが書く。</h3>
+        <p class="solution-body">施工内容を打ち込むだけで、テントーク用とInstagram用の文章を同時生成。あとは送信だけ。</p>
+        <div class="solution-kpi-row" style="border-color:rgba(58,111,168,0.2)">
+          <span class="solution-kpi" style="color:var(--tool-sky)">2媒体</span>
+          <span class="solution-kpi-sub">同時に出力</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOOLS
+     ============================================================ -->
+<section id="tools" class="tools">
+  <div class="tools-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--red)">Tools</p>
+      <h2 class="section-title">4つの道具、ひとつの契約。</h2>
+      <p class="section-sub">すべてブラウザで動きます。アプリインストールは不要です。</p>
+    </div>
+
+    <div class="tools-grid">
+      <!-- てんみつ君 -->
+      <article class="tool-card reveal" style="border-color:rgba(43,122,84,0.25)">
+        <div class="tool-head">
+          <div class="tool-illust-box" style="background:var(--tool-green-soft)">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+              <rect x="18" y="12" width="52" height="64" rx="3" fill="none" stroke="var(--tool-green-deep)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M28 28 H60" stroke="var(--tool-green-deep)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M28 38 H54" stroke="var(--tool-green-deep)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M28 48 H58" stroke="var(--tool-green-deep)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M28 58 H48" stroke="var(--tool-green-deep)" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="52" y="55" width="14" height="14" rx="2" fill="var(--tool-green)" opacity="0.18"/>
+              <path d="M56 62 L59 65 L64 59" stroke="var(--tool-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="tool-info">
+            <div class="tool-meta">
+              <span class="tool-index" style="color:var(--tool-green)">01</span>
+              <span class="tool-eng">Tent Auto Quote</span>
+            </div>
+            <h3 class="tool-name">てんみつ君</h3>
+            <p class="tool-tagline" style="color:var(--tool-green-deep)">見積もりを、つくる。</p>
+            <p class="tool-desc">生地・寸法を選ぶと、巾・流れ・裁ち寸まで自動計算。PDFでそのまま提出できます。</p>
+          </div>
+        </div>
+        <ul class="tool-features" style="border-color:rgba(43,122,84,0.18)">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-green)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>生地データベース内蔵</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-green)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>巾・流れ・裁ち寸の自動算出</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-green)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>PDF見積書の即時出力</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-green)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>過去見積もりの再利用</span></li>
+        </ul>
+      </article>
+
+      <!-- てんつ君 -->
+      <article class="tool-card reveal" style="transition-delay:80ms; border-color:rgba(201,106,58,0.25)">
+        <div class="tool-head">
+          <div class="tool-illust-box" style="background:var(--tool-orange-soft)">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+              <rect x="12" y="18" width="64" height="48" rx="3" fill="none" stroke="var(--tool-orange-deep)" stroke-width="1.5"/>
+              <line x1="44" y1="18" x2="44" y2="66" stroke="var(--tool-orange-deep)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <rect x="14" y="20" width="28" height="44" fill="var(--tool-orange)" opacity="0.08"/>
+              <path d="M16 28 L40 28 M16 36 L40 36 M16 44 L40 44 M16 52 L40 52 M16 60 L40 60" stroke="var(--tool-orange)" stroke-width="0.8" opacity="0.4"/>
+              <path d="M48 26 L72 26 M48 34 L68 34 M48 42 L70 42 M48 50 L64 50 M48 58 L72 58" stroke="var(--tool-orange)" stroke-width="0.8" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="tool-info">
+            <div class="tool-meta">
+              <span class="tool-index" style="color:var(--tool-orange)">02</span>
+              <span class="tool-eng">Fabric Simulator</span>
+            </div>
+            <h3 class="tool-name">てんつ君</h3>
+            <p class="tool-tagline" style="color:var(--tool-orange-deep)">生地を、見せる。</p>
+            <p class="tool-desc">施工写真の上に候補の生地を合成。お客様の目の前で、張替後のイメージを共有できます。</p>
+          </div>
+        </div>
+        <ul class="tool-features" style="border-color:rgba(201,106,58,0.18)">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-orange)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>写真への生地合成</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-orange)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Before / After 同時表示</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-orange)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Web Share で即共有</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-orange)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>提案資料への書き出し</span></li>
+        </ul>
+      </article>
+
+      <!-- 要尺GP -->
+      <article class="tool-card reveal" style="transition-delay:160ms; border-color:rgba(196,154,31,0.25)">
+        <div class="tool-head">
+          <div class="tool-illust-box" style="background:var(--tool-gold-soft)">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+              <circle cx="44" cy="48" r="22" fill="none" stroke="var(--tool-gold-deep)" stroke-width="1.5"/>
+              <path d="M44 18 V24" stroke="var(--tool-gold-deep)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M38 14 H50" stroke="var(--tool-gold-deep)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M44 48 L44 32" stroke="var(--tool-gold)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M44 48 L56 52" stroke="var(--tool-gold)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="44" cy="48" r="2.5" fill="var(--tool-gold-deep)"/>
+              <path d="M44 26 L44 28 M62 48 L60 48 M44 70 L44 68 M26 48 L28 48" stroke="var(--tool-gold-deep)" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="tool-info">
+            <div class="tool-meta">
+              <span class="tool-index" style="color:var(--tool-gold)">03</span>
+              <span class="tool-eng">Yojaku Grand Prix</span>
+            </div>
+            <h3 class="tool-name">要尺GP</h3>
+            <p class="tool-tagline" style="color:var(--tool-gold-deep)">要尺を、遊ぶ。</p>
+            <p class="tool-desc">5問の要尺計算をスピード勝負。タイムが記録され、全国ランキングで同業者と競えます。</p>
+          </div>
+        </div>
+        <ul class="tool-features" style="border-color:rgba(196,154,31,0.18)">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-gold)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>5問スピードチャレンジ</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-gold)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>タイム計測・ベスト更新</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-gold)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>全国ランキング</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-gold)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>新人教育のきっかけに</span></li>
+        </ul>
+      </article>
+
+      <!-- テントーク -->
+      <article class="tool-card reveal" style="transition-delay:240ms; border-color:rgba(58,111,168,0.25)">
+        <div class="tool-head">
+          <div class="tool-illust-box" style="background:var(--tool-sky-soft)">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+              <path d="M14 22 H58 C60 22 62 24 62 26 V52 C62 54 60 56 58 56 H32 L22 64 V56 H14 C12 56 10 54 10 52 V26 C10 24 12 22 14 22 Z" fill="none" stroke="var(--tool-sky-deep)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="18" y="30" width="36" height="2" rx="1" fill="var(--tool-sky)" opacity="0.5"/>
+              <rect x="18" y="36" width="28" height="2" rx="1" fill="var(--tool-sky)" opacity="0.4"/>
+              <rect x="18" y="42" width="22" height="2" rx="1" fill="var(--tool-sky)" opacity="0.3"/>
+              <circle cx="66" cy="30" r="10" fill="var(--tool-sky)" opacity="0.12"/>
+              <path d="M62 30 L65 33 L70 28" stroke="var(--tool-sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="tool-info">
+            <div class="tool-meta">
+              <span class="tool-index" style="color:var(--tool-sky)">04</span>
+              <span class="tool-eng">Tent Industry SNS</span>
+            </div>
+            <h3 class="tool-name">テントーク</h3>
+            <p class="tool-tagline" style="color:var(--tool-sky-deep)">同業者と、つながる。</p>
+            <p class="tool-desc">施工写真のタイムラインと、AIによる投稿文の自動生成。テント屋だけが集まる、静かなSNS。</p>
+          </div>
+        </div>
+        <ul class="tool-features" style="border-color:rgba(58,111,168,0.18)">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-sky)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>施工写真タイムライン</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-sky)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>AI投稿文の自動生成</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-sky)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Instagram用コピー同時出力</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--tool-sky)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>いいね・コメント機能</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section id="pricing" class="pricing">
+  <div class="pricing-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--navy)">Pricing</p>
+      <h2 class="section-title">プランは、ひとつだけ。</h2>
+      <p class="section-sub">全機能込みで月額¥3,980。迷う要素をなくしました。</p>
+    </div>
+
+    <div class="pricing-wrap reveal" style="transition-delay:100ms">
+      <div class="tab-switch" id="tabSwitch" data-active="standard">
+        <div class="tab-indicator"></div>
+        <button class="tab-btn active" data-tab="standard">通常登録</button>
+        <button class="tab-btn" data-tab="referral">紹介コード登録</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-bar"></div>
+        <div class="plan-body">
+          <div>
+            <p class="plan-eyebrow">Standard</p>
+            <h3 class="plan-name">幕ナビ スタンダード</h3>
+            <div class="plan-price-row">
+              <span class="plan-price">¥3,980</span>
+              <span class="plan-price-unit">／月（税込）</span>
+            </div>
+            <div class="plan-promo" id="planPromo">
+              <span></span>
+              <p id="planPromoText">最初の1ヶ月は無料</p>
+            </div>
+            <p class="plan-note" id="planNote">カード登録のみで始められます。2ヶ月目から自動課金。</p>
+          </div>
+          <div>
+            <p class="plan-features-title">含まれる機能</p>
+            <ul class="plan-features">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>見積もり自動計算（テント専用）</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>巾・流れ・裁ち寸 自動算出</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>PDF 見積書の出力</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>生地張替シミュレーター</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>要尺グランプリ</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>テントーク（専用SNS）</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>AI 投稿文自動生成</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>PC・スマホ・タブレット対応</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>クラウド保存（端末変更OK）</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>以降の機能追加もすべて込み</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="plan-cta-wrap">
+          <a href="#" class="plan-cta" id="planCta">
+            <span id="planCtaText">無料で始める</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <p class="plan-cta-note">通常・紹介ともに <strong>月額¥3,980・機能同一・1ヶ月無料</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REFERRAL
+     ============================================================ -->
+<section id="referral" class="referral">
+  <div class="referral-inner">
+    <div class="section-head invert reveal">
+      <p class="eyebrow" style="color:var(--gold-soft)">Referral</p>
+      <h2 class="section-title">紹介すると、<br class="br-mobile">¥3,000もらえます。</h2>
+      <p class="section-sub">紹介する側・される側、どちらも初月は無料。違いは、あなたに¥3,000届くかどうかだけです。</p>
+    </div>
+
+    <div class="referral-card-wrap reveal" style="transition-delay:120ms">
+      <div class="referral-card">
+        <div class="referral-bg-text">¥3,000</div>
+
+        <div class="referral-top">
+          <div>
+            <p class="referral-eyebrow">For the Referrer</p>
+            <h3 class="referral-title">紹介した相手が3ヶ月続けたら、<br>Amazonギフト券 ¥3,000。</h3>
+            <p class="referral-body">
+              登録メールアドレスへ自動送付します。
+              紹介数に上限はありません。同業者が増えるほど、あなたにも積み上がります。
+            </p>
+          </div>
+
+          <div>
+            <div class="reward-box">
+              <p class="reward-label">Reward</p>
+              <p class="reward-amount">¥3,000</p>
+              <p class="reward-sub">Amazonギフト券</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <p class="flow-title">How it works</p>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span class="flow-num">01</span>
+              <p class="flow-text">マイページで&#10;紹介コード取得</p>
+              <span class="flow-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">02</span>
+              <p class="flow-text">同業者にコードをシェア</p>
+              <span class="flow-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">03</span>
+              <p class="flow-text">相手が登録・&#10;3ヶ月継続</p>
+              <span class="flow-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">04</span>
+              <p class="flow-text">¥3,000ギフト券&#10;自動送付</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VOICES
+     ============================================================ -->
+<section class="voices">
+  <div class="voices-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--red)">Voices</p>
+      <h2 class="section-title">現場から、届いた声。</h2>
+    </div>
+
+    <div class="voices-grid">
+      <figure class="voice reveal">
+        <svg class="voice-quote-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V8zm10 0c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V8z"/></svg>
+        <blockquote class="voice-text">「1件30分かかっていた見積もりが、5分で出せる。お客様を待たせなくなったし、夜の時間が返ってきました。」</blockquote>
+        <figcaption class="voice-meta">
+          <p class="voice-company">関東・テント施工会社</p>
+          <p class="voice-role">代表</p>
+        </figcaption>
+      </figure>
+      <figure class="voice reveal" style="transition-delay:100ms">
+        <svg class="voice-quote-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V8zm10 0c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V8z"/></svg>
+        <blockquote class="voice-text">「投稿文を書くのがとにかく苦手で。いまはAIに任せて、写真だけ選んでいます。毎週出せるようになった。」</blockquote>
+        <figcaption class="voice-meta">
+          <p class="voice-company">九州・幕屋</p>
+          <p class="voice-role">営業</p>
+        </figcaption>
+      </figure>
+      <figure class="voice reveal" style="transition-delay:200ms">
+        <svg class="voice-quote-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V8zm10 0c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V8z"/></svg>
+        <blockquote class="voice-text">「新人教育に要尺GPを使っています。「負けたくない」って自分から練習するんですよ。ゲームってすごい。」</blockquote>
+        <figcaption class="voice-meta">
+          <p class="voice-company">東海・テント屋</p>
+          <p class="voice-role">工場長</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq" class="faq">
+  <div class="faq-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--navy)">FAQ</p>
+      <h2 class="section-title">よくある質問。</h2>
+    </div>
+
+    <div class="faq-list reveal" style="transition-delay:100ms" id="faqList">
+      <!-- items injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+     ============================================================ -->
+<section class="final-cta">
+  <svg class="final-tent" width="700" height="400" viewBox="0 0 700 400" fill="none">
+    <path d="M350 20 L660 380 H40 Z" stroke="currentColor" stroke-width="1"/>
+    <line x1="350" y1="20" x2="350" y2="380" stroke="currentColor" stroke-width="0.8"/>
+  </svg>
+  <div class="final-inner">
+    <p class="final-eyebrow reveal">Start Today</p>
+    <h2 class="final-title reveal" style="transition-delay:100ms">
+      夜、少し早く<br class="br-mobile">帰れる日を、<br>
+      幕ナビから始めませんか。
+    </h2>
+    <p class="final-body reveal" style="transition-delay:200ms">
+      1ヶ月の無料トライアルで、すべての機能を試せます。
+      カード登録のみ、請求は2ヶ月目以降から。
+    </p>
+    <div class="reveal" style="transition-delay:300ms">
+      <div class="cta-wrap">
+        <a href="#" class="cta-btn lg">
+          <span>無料で始める</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <p class="cta-note" style="color:rgba(255,255,255,0.5)">1ヶ月無料／カード登録のみ／いつでも解約OK</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-mark">幕</span>
+          <div>
+            <p class="logo-name">幕ナビ</p>
+            <p class="logo-sub">MAKU NAVI</p>
+          </div>
+        </div>
+        <p class="footer-tagline">テント屋が、テント屋のために作った業務道具。</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#referral">Referral</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Account</p>
+          <ul>
+            <li><a href="#">ログイン</a></li>
+            <li><a href="#">新規登録</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Publisher</p>
+        <p class="footer-pub">West Hill<br>西岡テント・西岡</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="year"></span> 幕ナビ All rights reserved.</p>
+      <p class="footer-made">Made in Kyoto</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================
+   Reveal on scroll
+   ===================================================== */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('is-visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+/* =====================================================
+   Header scroll state
+   ===================================================== */
+const header = document.getElementById('header');
+const onScroll = () => {
+  if (window.scrollY > 20) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* =====================================================
+   Pricing tab switch
+   ===================================================== */
+const tabSwitch = document.getElementById('tabSwitch');
+const planPromoText = document.getElementById('planPromoText');
+const planNote = document.getElementById('planNote');
+const planCtaText = document.getElementById('planCtaText');
+const planPromo = document.getElementById('planPromo');
+
+const PROMO = {
+  standard: {
+    promo: '最初の1ヶ月は無料',
+    note: 'カード登録のみで始められます。2ヶ月目から自動課金。',
+    cta: '無料で始める',
+  },
+  referral: {
+    promo: '紹介コードで最初の1ヶ月無料',
+    note: 'コードを入れて登録すると、通常同様に初月無料。加えて紹介者に¥3,000。',
+    cta: '紹介コードで登録する',
+  },
+};
+
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    tabSwitch.dataset.active = tab;
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    planPromoText.textContent = PROMO[tab].promo;
+    planNote.textContent = PROMO[tab].note;
+    planCtaText.textContent = PROMO[tab].cta;
+    // re-trigger animation
+    planPromo.style.animation = 'none';
+    void planPromo.offsetWidth;
+    planPromo.style.animation = '';
+  });
+});
+
+/* =====================================================
+   FAQ accordion
+   ===================================================== */
+const FAQS = [
+  { q: '本当にテント屋が作ったんですか？', a: 'はい。西岡テント（京都）の西岡が、自分たちが使いたくて開発しました。IT会社ではなく、現場で巾を測っている人間が設計しています。' },
+  { q: 'スマホでも使えますか？', a: 'PC・スマホ・タブレットすべてで動きます。PWA対応なので、ホーム画面に追加すればアプリのように起動できます。' },
+  { q: 'データはどこに保存されますか？', a: 'クラウド（Supabase）に暗号化して保存されます。端末が変わってもデータは消えず、スマホが壊れても安心です。' },
+  { q: '解約したらデータは消えますか？', a: '解約後90日間はデータが保持されます。その間に再登録すれば、そのまま元通りに戻せます。' },
+  { q: '他の見積もりソフトと何が違いますか？', a: 'テント屋専用であることが、すべての違いです。巾計算・流れ寸・裁ち寸の自動化はもちろん、生地シミュレーター・要尺ゲーム・業界SNSまで一本にまとまっています。' },
+  { q: 'カーテンの見積もりもできますか？', a: '現在は固定テント専用ですが、カーテン対応も近日リリース予定です。要望の多い機能から順に追加しています。' },
+  { q: '途中で解約できますか？', a: 'いつでも可能です。違約金や解約手数料はありません。マイページから数クリックで完了します。' },
+  { q: 'カード以外の支払い方法はありますか？', a: '現在はクレジットカードのみです（Stripe決済）。カード情報は幕ナビのサーバーには保存されません。' },
+  { q: '紹介コードはどこで取得できますか？', a: 'ログイン後、マイページ → 紹介プログラム から取得できます。コードをシェアするだけで紹介が成立します。' },
+  { q: '紹介したら本当にギフト券がもらえますか？', a: '紹介した相手が3ヶ月継続した時点で、登録メールアドレスに¥3,000分のAmazonギフト券を自動送付します。紹介数に上限はありません。' },
+];
+
+const faqList = document.getElementById('faqList');
+FAQS.forEach((item, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  const div = document.createElement('div');
+  div.className = 'faq-item';
+  div.innerHTML = `
+    <button class="faq-q" aria-expanded="false">
+      <span class="faq-num">Q${num}</span>
+      <span class="faq-q-text">${item.q}</span>
+      <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner"><p class="faq-a-text">${item.a}</p></div></div>
+  `;
+  div.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = div.classList.toggle('is-open');
+    div.querySelector('.faq-q').setAttribute('aria-expanded', String(isOpen));
+  });
+  faqList.appendChild(div);
+});
+
+/* =====================================================
+   Year
+   ===================================================== */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
